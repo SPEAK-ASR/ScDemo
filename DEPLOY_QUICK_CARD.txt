@@ -1,0 +1,124 @@
+# 🚀 HUGGING FACE DEPLOYMENT - ULTRA-QUICK REFERENCE
+
+## 5 STEPS = ~10 MINUTES TO LIVE APP
+
+---
+
+## 1️⃣ CREATE SPACE
+```
+GO TO: https://huggingface.co/spaces
+CLICK: Create new Space
+FILL IN:
+  Owner: [Your Username]
+  Name: sinhala-spelling-correction
+  License: MIT
+  SDK: Streamlit ⭐ IMPORTANT
+CLICK: Create space
+```
+
+---
+
+## 2️⃣ UPLOAD 6 FILES
+
+From `d:\FYP repos\ScDemo\`, upload:
+```
+✓ app.py
+✓ inference.py
+✓ evaluation.py
+✓ requirements.txt
+✓ models.txt
+✓ prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv
+```
+
+HOW: Click "Files" tab → Click upload → Select files
+
+---
+
+## 3️⃣ WAIT FOR BUILD
+
+Status will change:
+```
+Building... (wait 2-3 minutes)
+    ↓
+Building... 
+    ↓
+Running ✅ (YOU'RE LIVE!)
+```
+
+---
+
+## 4️⃣ CONFIGURE HARDWARE (OPTIONAL)
+
+Settings → Hardware → Choose:
+- **Free (CPU)**: No cost, slower
+- **GPU-small**: $0.50/day, 10x faster ⭐ RECOMMENDED
+
+---
+
+## 5️⃣ TEST & SHARE
+
+Your live URL:
+```
+https://huggingface.co/spaces/YOUR_USERNAME/sinhala-spelling-correction
+```
+
+✅ Share this URL with anyone!
+
+---
+
+## 🎯 WHAT TO EXPECT
+
+### First Time (Build):
+- Installation of dependencies: 1-2 min
+- Container preparation: 1-2 min
+- App startup: 30 sec
+- **Total: 2-3 minutes**
+
+### What Works After Build:
+- ✅ Demo tab: Real-time spelling correction
+- ✅ Statistics tab: Model evaluation
+- ✅ About tab: Information
+- ✅ All public & shareable
+
+### Performance:
+- **Free (CPU)**: 2-5 sec per correction
+- **GPU-small**: 0.5-1 sec per correction
+
+---
+
+## 🚨 IF BUILD FAILS
+
+1. Check all 6 files uploaded ✓
+2. Check file names match exactly ✓
+3. Delete space & create new one
+4. Try again
+
+---
+
+## 📱 ONCE LIVE
+
+Anyone with your URL can:
+- ✅ Try spelling correction instantly
+- ✅ Select different models
+- ✅ Evaluate all 21 models
+- ✅ See performance metrics
+- ✅ **No installation needed!**
+
+---
+
+## 💡 PRO TIPS
+
+- First model takes ~30 sec to load (downloading)
+- Subsequent models faster
+- Evaluation (all 21 models) takes:
+  - GPU-small: 10-15 minutes
+  - CPU: 30+ minutes
+- Results cached in `evaluation_cache.csv`
+
+---
+
+## ✅ YOU'RE DONE IN 10 MINUTES!
+
+Go to: https://huggingface.co/spaces
+
+Start creating! 🚀

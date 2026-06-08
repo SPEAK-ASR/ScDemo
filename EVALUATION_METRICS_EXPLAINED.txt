@@ -1,0 +1,217 @@
+📊 EVALUATION METRICS EXPLAINED
+
+═══════════════════════════════════════════════════════════════════════════════
+
+YOUR EVALUATION PIPELINE:
+
+Input: 599 rows from CSV
+  • prediction: ASR output (Sinhala text with spelling errors)
+  • reference: Ground truth (correct Sinhala text)
+
+Process: For each model
+  1. Load model
+  2. Generate corrected text for each prediction
+  3. Compare corrected text with reference
+  4. Calculate 3 metrics
+  5. Show results sorted by best performer
+
+═══════════════════════════════════════════════════════════════════════════════
+
+METRIC 1: ACCURACY (Exact Match %) ✅
+
+What it is:
+  Percentage of predictions that EXACTLY match the reference after correction
+  
+Calculation:
+  accuracy = (exact_matches / total_samples) × 100
+  
+Example:
+  Reference: "සුභ දිනක්"
+  Model output: "සුභ දිනක්"    ← Exact match! +1 to accuracy
+  Model output: "සුබ දිනක්"    ← Close but not exact → 0 to accuracy
+  
+Range: 0-100%
+  • 0% = Model never corrects text exactly
+  • 100% = Model always corrects text perfectly
+  
+Best when: You want perfect spelling correction
+
+═══════════════════════════════════════════════════════════════════════════════
+
+METRIC 2: WER (Word Error Rate) 📝
+
+What it is:
+  Measures how many WORDS are different between output and reference
+  Lower is better!
+  
+Calculation:
+  WER = (substitutions + deletions + insertions) / total_reference_words
+  
+Example:
+  Reference:   "කරුණාකර එයාට සහයෙන් කරන්න"  (4 words)
+  Model output: "කරුණාකර එයාට සහයෙ  කරන්න"   (1 word error)
+  WER = 1/4 = 0.25 (25% word error)
+  
+Range: 0-∞
+  • 0 = Perfect (no word errors)
+  • 1 = One word off per reference word
+  • >1 = Major errors or very different output
+  
+Best for: Measuring word-level accuracy
+
+═══════════════════════════════════════════════════════════════════════════════
+
+METRIC 3: CER (Character Error Rate) 🔤
+
+What it is:
+  Measures how many CHARACTERS are different between output and reference
+  Lower is better!
+  
+Calculation:
+  CER = (character_substitutions + deletions + insertions) / total_chars
+  
+Example:
+  Reference:   "නිවස"  (8 characters)
+  Model output: "නිවස" (8 characters, all same)
+  CER = 0/8 = 0.0 (Perfect!)
+  
+  Reference:   "නිවස"     (8 chars)
+  Model output: "නිවසස"   (9 chars, 1 extra)
+  CER = 1/8 = 0.125 (12.5% character error)
+  
+Range: 0-∞
+  • 0 = Perfect (no character errors)
+  • 1 = One character error per reference character
+  • >1 = More errors than reference length
+  
+Best for: Detecting small spelling mistakes
+
+═══════════════════════════════════════════════════════════════════════════════
+
+WHICH METRIC TO USE?
+
+Accuracy: Use for binary decision
+  "Did the model correct it perfectly or not?"
+  Best for demo showing perfect vs imperfect
+
+WER: Use for word-level analysis
+  "How many words needs fixing on average?"
+  Best when word order matters
+  Good for ASR output evaluation
+
+CER: Use for character-level analysis
+  "How close to correct spelling?"
+  Best for detecting spelling variations
+  Good for Sinhala text where character precision matters
+
+Combined: Use ALL three
+  • High Accuracy = Model is very good (rare)
+  • Low WER + Low CER = Model is good overall
+  • High Accuracy but High WER = Something's wrong with metric
+  
+═══════════════════════════════════════════════════════════════════════════════
+
+YOUR EVALUATION PROCESS (Code):
+
+1. Load dataset (599 rows)
+   predictions = [ASR output 1, ASR output 2, ...]
+   references = [correct text 1, correct text 2, ...]
+
+2. For each model:
+   corrected = batch_correct_texts(predictions, model)
+   
+   This means:
+     • Model 1 tries to correct all 599 ASR outputs
+     • Model 2 tries to correct all 599 ASR outputs
+     • ... and so on for all 21 models
+
+3. Calculate metrics:
+   accuracy  = sum(corrected[i] == references[i]) / 599 × 100
+   wer_list  = [wer(references[i].split(), corrected[i].split()) for i in range(599)]
+   cer_list  = [cer(references[i], corrected[i]) for i in range(599)]
+
+4. Results table:
+   Model              Accuracy  WER    CER
+   ──────────────────────────────────────
+   mt5-small          45.3%     0.32   0.18
+   mBART-large-50     52.1%     0.28   0.15
+   mbert              12.3%     0.89   0.64
+   sinhala-asr-v1     48.7%     0.30   0.17
+   ...
+
+5. Top performers (sorted by metric):
+   By Accuracy: mBART-large-50 (52.1%)
+   By WER:      mBART-large-50 (0.28)
+   By CER:      mBART-large-50 (0.15)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+INTERPRETING RESULTS:
+
+✅ GOOD MODEL:
+  • Accuracy: 40-60% (hard task, so this is reasonable)
+  • WER: 0.2-0.4 (< 1 word error per reference)
+  • CER: 0.1-0.3 (< 30% character error)
+
+⚠️ OK MODEL:
+  • Accuracy: 20-40%
+  • WER: 0.4-0.7
+  • CER: 0.3-0.6
+
+❌ POOR MODEL:
+  • Accuracy: < 20%
+  • WER: > 0.8
+  • CER: > 0.7
+
+═══════════════════════════════════════════════════════════════════════════════
+
+IN YOUR APP:
+
+Demo Tab: Select model → Input text → See correction
+
+Statistics Tab: "Evaluate All Models" button
+  1. Runs evaluation on all 21 models
+  2. Generates table with accuracy, WER, CER
+  3. Shows top 5 models by accuracy
+  4. Displays comparison
+
+═══════════════════════════════════════════════════════════════════════════════
+
+IMPORTANT NOTES:
+
+1. Evaluation takes time
+   • 21 models × 599 samples = 12,579 inferences
+   • On CPU: ~30-60 minutes
+   • On GPU: ~5-10 minutes
+   • On HF Spaces: GPU available, so should be quick
+
+2. Some models may fail
+   • Tokenizer issues (like mBART-50-si-2 error you saw)
+   • These show as "Error" in results
+   • Evaluation continues with other models
+
+3. Fairness
+   • All models evaluated on SAME 599 samples
+   • Same input (ASR predictions)
+   • Same reference (ground truth)
+   • Fair comparison possible
+
+═══════════════════════════════════════════════════════════════════════════════
+
+QUESTION: "What does evaluation find?"
+
+ANSWER: Which model is BEST at correcting Sinhala spelling!
+
+Example result:
+  Model                        Accuracy  WER    CER
+  ──────────────────────────────────────────────────
+  mt5-small-si-spelling        52.1%     0.28   0.15  ← BEST
+  mBART-large-50-si-2          48.7%     0.30   0.17
+  sinhala-asr-corrector-v1     45.3%     0.32   0.18
+  mbert-sinhala-spelling       12.3%     0.89   0.64  ← WORST
+  
+Conclusion:
+  "mt5-small-si-spelling" is best at correcting Sinhala spelling errors!
+  You should use this model for production.
+
+═══════════════════════════════════════════════════════════════════════════════

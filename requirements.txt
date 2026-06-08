@@ -1,0 +1,4 @@
+pandas>=2.2.0
+torch>=2.5.0
+transformers==4.36.2
+jiwer==3.0.3

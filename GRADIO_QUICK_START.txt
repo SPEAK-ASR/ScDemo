@@ -1,0 +1,77 @@
+# 🚀 GRADIO + HUGGING FACE - QUICK START
+
+## 5 MINUTES TO LIVE APP
+
+---
+
+## 1️⃣ CREATE SPACE (1 min)
+```
+GO TO: https://huggingface.co/spaces
+CLICK: Create new Space
+
+FILL:
+  Name: sinhala-spelling-correction
+  SDK:  Gradio  ← SELECT THIS!
+  
+CLICK: Create space
+```
+
+---
+
+## 2️⃣ UPLOAD 6 FILES (2 min)
+From `d:\FYP repos\ScDemo\`:
+```
+✓ app.py
+✓ inference.py
+✓ evaluation.py
+✓ requirements.txt
+✓ models.txt
+✓ prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv
+```
+
+---
+
+## 3️⃣ WAIT FOR BUILD (2 min)
+```
+Status: Building... → Building... → Running ✅
+```
+
+---
+
+## 4️⃣ SHARE YOUR URL
+```
+https://huggingface.co/spaces/YOUR_USERNAME/sinhala-spelling-correction
+```
+
+---
+
+## ✅ YOUR APP IS LIVE!
+
+Anyone can use it now. No installation needed!
+
+---
+
+## 🎯 WHAT USERS SEE
+
+**Demo Tab:**
+- Input Sinhala text
+- Select model
+- Get corrections
+
+**Statistics Tab:**
+- Evaluate all 21 models
+- See performance
+
+**About Tab:**
+- Info & guide
+
+---
+
+## 💡 IF SLOW
+
+Settings → Hardware → GPU-small
+(Optional, for 10x speed)
+
+---
+
+🚀 **DONE IN 5 MINUTES!**

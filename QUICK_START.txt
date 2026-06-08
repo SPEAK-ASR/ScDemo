@@ -1,0 +1,307 @@
+================================================================================
+🇱🇰 SINHALA SPELLING CORRECTION DEMO - QUICK START GUIDE
+================================================================================
+
+✅ WHAT HAS BEEN CREATED:
+
+1. CORE APPLICATION
+   ✓ app.py - Main Streamlit web application (380 lines)
+   ✓ inference.py - Model loading & inference utilities (100 lines)
+   ✓ evaluation.py - Evaluation metrics & benchmarking (160 lines)
+
+2. DATA FILES
+   ✓ models.txt - 21 pre-trained model URLs
+   ✓ prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv - Test dataset (599 rows)
+
+3. CONFIGURATION & DEPLOYMENT
+   ✓ requirements.txt - All Python dependencies
+   ✓ .gitignore - Git configuration
+   ✓ README.md - Complete user documentation
+   ✓ DEPLOYMENT_GUIDE.md - HF Spaces deployment instructions
+   ✓ PROJECT_SUMMARY.md - Detailed project overview
+   ✓ README_HF_SPACES.md - HF Spaces README template
+
+4. HELPER SCRIPTS
+   ✓ setup_check.py - Validates setup (run first!)
+   ✓ quickstart.py - One-command startup
+
+================================================================================
+🚀 GETTING STARTED IN 3 STEPS
+================================================================================
+
+STEP 1: Validate Your Setup
+───────────────────────────
+   python setup_check.py
+
+   This checks:
+   • All required files exist
+   • Dataset is valid (599 rows)
+   • 21 models listed correctly
+   • Dependencies can be installed
+
+STEP 2: Install Dependencies
+─────────────────────────────
+   pip install -r requirements.txt
+
+   This installs:
+   • streamlit (UI framework)
+   • pandas (data processing)
+   • torch (deep learning)
+   • transformers (model loading)
+   • plotly (charts)
+   • jiwer (evaluation metrics)
+
+   ⏱️  First time: 3-5 minutes
+   💾 Disk space needed: ~2.5GB (mostly model cache)
+
+STEP 3: Launch the Application
+───────────────────────────────
+   streamlit run app.py
+
+   OR use the quick-start script:
+   python quickstart.py
+
+   ✨ The app will automatically open in your browser at:
+   http://localhost:8501
+
+================================================================================
+📖 FEATURES OVERVIEW
+================================================================================
+
+TAB 1: 🎯 DEMO
+   • Input Sinhala text with spelling errors
+   • Select from 21 models
+   • Get corrected output in real-time
+   • Cached models for fast inference
+
+TAB 2: 📊 STATISTICS
+   • Evaluate all 21 models on 599 test samples
+   • View accuracy, WER, CER metrics
+   • Interactive comparison charts
+   • Identify best model for your use case
+
+TAB 3: ℹ️ ABOUT
+   • Information about dataset
+   • Model types and sources
+   • Metrics explanation
+   • How to use the app
+
+================================================================================
+🌐 DEPLOYMENT TO HUGGING FACE SPACES
+================================================================================
+
+STEP 1: Create Space
+   • Go to https://huggingface.co/spaces
+   • Click "Create new Space"
+   • Name: sinhala-spelling-correction
+   • SDK: Streamlit
+   • License: MIT (recommended)
+
+STEP 2: Upload Files
+   Upload these files to your space:
+   • app.py
+   • inference.py
+   • evaluation.py
+   • requirements.txt
+   • models.txt
+   • prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv
+   • README.md
+
+STEP 3: Configure Hardware
+   • Go to Space Settings
+   • Select GPU (T4) for faster inference
+   • Or use Free tier (CPU, ~3.5GB RAM)
+
+STEP 4: Wait & Launch
+   • HF Spaces auto-installs dependencies
+   • Auto-runs: streamlit run app.py
+   • Your space live in 2-3 minutes
+
+   📍 URL: https://huggingface.co/spaces/YOUR_USERNAME/sinhala-spelling-correction
+
+See DEPLOYMENT_GUIDE.md for detailed instructions.
+
+================================================================================
+⚡ PERFORMANCE TIPS
+================================================================================
+
+FOR FASTER INFERENCE:
+   • Use GPU (10x faster than CPU)
+   • Models cached after first load
+   • Subsequent inferences are instant
+
+FOR FASTER EVALUATION:
+   • Evaluation results cached in evaluation_cache.csv
+   • First evaluation: 10-15 min (GPU) / 30+ min (CPU)
+   • Later views: instant (from cache)
+
+FOR MEMORY OPTIMIZATION:
+   • Single model: ~2GB RAM
+   • All models: 8GB+ RAM
+   • GPU: 6GB+ VRAM sufficient
+
+================================================================================
+🐛 TROUBLESHOOTING
+================================================================================
+
+Problem: "Module not found" or "ImportError"
+Solution: Run `pip install -r requirements.txt`
+
+Problem: "Model not found" or "Connection error"
+Solution: Check internet, try again (HF Hub might be temporarily down)
+
+Problem: "Out of memory"
+Solution: Use GPU in HF Spaces, or reduce evaluation sample size
+
+Problem: Very slow inference (>5 sec)
+Solution: Models are large, first run is slower. Use GPU for 10x speedup
+
+Problem: Files not found
+Solution: Ensure all files in same directory as app.py
+
+See PROJECT_SUMMARY.md for more troubleshooting.
+
+================================================================================
+📋 PROJECT STRUCTURE
+================================================================================
+
+ScDemo/
+├── app.py                                    Main Streamlit application
+├── inference.py                              Model loading & inference
+├── evaluation.py                             Metrics & benchmarking
+├── models.txt                                21 model URLs (1 per line)
+├── prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv
+│                                             Test dataset (599 rows)
+├── requirements.txt                          Python dependencies
+├── README.md                                 User documentation
+├── PROJECT_SUMMARY.md                        Detailed project overview
+├── DEPLOYMENT_GUIDE.md                       HF Spaces deployment
+├── README_HF_SPACES.md                       HF Spaces README template
+├── setup_check.py                            Setup validation script
+├── quickstart.py                             Quick start helper
+├── .gitignore                                Git configuration
+└── .streamlit/                               Streamlit config (if needed)
+
+================================================================================
+📊 DATASET INFORMATION
+================================================================================
+
+File: prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv
+
+Rows: 599
+Columns: 2
+  • prediction: Sinhala text from ASR (may have errors)
+  • reference: Correct Sinhala text (ground truth)
+
+Source: YouTube Sinhala ASR
+Use: Evaluate and compare model performance
+
+Example:
+  prediction: "ඉකක් පැලැස් කල්ලා ස්භ්ජෙත්..."
+  reference:  "ටිකක් balance කරලා subjects..."
+
+================================================================================
+🤖 MODELS INCLUDED (21 TOTAL)
+================================================================================
+
+All models from SPEAK-PP organization on Hugging Face:
+https://huggingface.co/SPEAK-PP
+
+Categories:
+  • T5 Models: mT5-small, mT5-base with various datasets
+  • mBART Models: Large-50 variants with different training
+  • mBERT: Multilingual BERT
+  • LoRA Models: Parameter-efficient variants
+  • Custom Models: ASR-specific correction models
+
+Details in models.txt (one URL per line)
+
+================================================================================
+📈 EVALUATION METRICS EXPLAINED
+================================================================================
+
+1. ACCURACY (%)
+   • Exact match between corrected and reference text
+   • Higher is better (0-100%)
+   • Example: 68.45%
+
+2. WER (Word Error Rate)
+   • Levenshtein distance at word level
+   • Lower is better (0-infinite)
+   • Example: 0.25 (25% words different)
+
+3. CER (Character Error Rate)
+   • Levenshtein distance at character level
+   • Lower is better (0-infinite)
+   • Example: 0.08 (8% characters different)
+
+================================================================================
+✅ VERIFICATION CHECKLIST
+================================================================================
+
+Before deploying, verify:
+
+   ☐ Run: python setup_check.py (all pass)
+   ☐ Run: pip install -r requirements.txt (success)
+   ☐ Run: streamlit run app.py (loads without errors)
+   ☐ Demo Tab: Can select model
+   ☐ Demo Tab: Input/output works
+   ☐ Statistics Tab: Can click evaluate
+   ☐ About Tab: Displays correctly
+
+================================================================================
+🎯 NEXT STEPS
+================================================================================
+
+1. IMMEDIATE (Now)
+   python setup_check.py              # Validate setup
+   pip install -r requirements.txt    # Install dependencies
+   streamlit run app.py               # Launch app
+
+2. TESTING (Local)
+   • Test with various Sinhala inputs
+   • Try different models
+   • Run evaluation on sample data
+   • Check performance metrics
+
+3. OPTIMIZATION (Optional)
+   • Adjust model selection
+   • Customize UI appearance
+   • Add more models/metrics
+   • Fine-tune batch sizes
+
+4. DEPLOYMENT (When ready)
+   • Follow DEPLOYMENT_GUIDE.md
+   • Create HF Space
+   • Upload files
+   • Select GPU hardware
+   • Launch & share
+
+================================================================================
+📞 GETTING HELP
+================================================================================
+
+For issues:
+1. Check setup with: python setup_check.py
+2. Read PROJECT_SUMMARY.md for detailed info
+3. Review DEPLOYMENT_GUIDE.md for deployment issues
+4. Check README.md for user documentation
+
+For model-specific questions:
+• Visit: https://huggingface.co/SPEAK-PP
+
+================================================================================
+🎉 YOU'RE ALL SET!
+================================================================================
+
+Your Sinhala Spelling Correction Demo is ready to use!
+
+Next command to run:
+   python setup_check.py
+
+Then:
+   streamlit run app.py
+
+That's it! Your app will open automatically in your browser. 🚀
+
+================================================================================

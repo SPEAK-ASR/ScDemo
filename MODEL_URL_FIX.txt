@@ -1,0 +1,106 @@
+✅ MODEL URL PARSING ERROR FIXED!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+THE PROBLEM:
+  models.txt contains FULL URLs:
+    https://huggingface.co/SPEAK-PP/mbert-sinhala-spelling-correction
+  
+  But the transformers library expects REPO_IDs:
+    SPEAK-PP/mbert-sinhala-spelling-correction
+  
+  Error message:
+    "Incorrect path_or_model_id: 'https://huggingface.co/SPEAK-PP/...'
+     Please provide either the path to a local folder or the repo_id"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+THE SOLUTION:
+  ✅ Updated inference.py load_model() function
+  ✅ Now automatically extracts repo_id from URL
+  ✅ Handles both URLs and direct repo_ids
+
+How it works:
+  Input: "https://huggingface.co/SPEAK-PP/model-name"
+  Output: "SPEAK-PP/model-name" ← passed to pipeline()
+  
+  Input: "SPEAK-PP/model-name"
+  Output: "SPEAK-PP/model-name" ← passed to pipeline()
+
+═══════════════════════════════════════════════════════════════════════════════
+
+WHAT WAS CHANGED:
+
+File: inference.py - load_model() function
+
+Before:
+  nlp = pipeline(
+      "text2text-generation",
+      model=model_id,  # ❌ Could be a URL
+      ...
+  )
+
+After:
+  # Extract repo_id from URL if needed
+  if model_id.startswith("http"):
+      repo_id = "/".join(model_id.split("/")[-2:])
+  else:
+      repo_id = model_id
+  
+  nlp = pipeline(
+      "text2text-generation",
+      model=repo_id,  # ✅ Always a repo_id
+      ...
+  )
+
+═══════════════════════════════════════════════════════════════════════════════
+
+YOUR APP WILL NOW WORK!
+
+All files are ready:
+  ✅ app.py (uses load_model from inference.py)
+  ✅ inference.py ← FIXED! (extracts repo_id from URL)
+  ✅ evaluation.py (uses batch_correct_texts which uses load_model)
+  ✅ models.txt (21 URLs - no changes needed)
+  ✅ requirements.txt (dependencies fixed earlier)
+  ✅ prediction_youtube-sinhala-asr - prediction_youtube-sinhala-asr.csv
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TRY THIS NOW:
+
+1. Test locally (if you have the app running):
+   - Select any model from dropdown
+   - Enter Sinhala text
+   - Click "Correct Text" button
+   - Should work without "Incorrect path_or_model_id" error ✅
+
+2. Test evaluation:
+   - Click "Evaluate All Models" button
+   - Should load and evaluate all 21 models
+   - Should show accuracy, WER, CER metrics ✅
+
+3. Deploy to HF Spaces:
+   - Upload all 6 files (with updated inference.py)
+   - Build should succeed ✅
+   - App should work in browser ✅
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TECHNICAL NOTES:
+
+Why this fix works:
+  1. HuggingFace transformers library pipeline() expects repo_id format
+  2. models.txt has URLs (human-readable, web-shareable)
+  3. We extract last 2 path segments: .../SPEAK-PP/model-name
+  4. Pass only "SPEAK-PP/model-name" to pipeline()
+
+Caching still works:
+  MODEL_CACHE uses repo_id as key (not URL)
+  So same model cached regardless of whether loaded via URL or repo_id
+
+Backward compatible:
+  If app ever used direct repo_ids, this still works
+  If app ever used URLs, this now works too ✅
+
+═══════════════════════════════════════════════════════════════════════════════
